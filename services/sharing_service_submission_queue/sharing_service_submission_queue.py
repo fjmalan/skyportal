@@ -1,3 +1,4 @@
+import os
 import time
 import traceback
 import uuid
@@ -34,7 +35,10 @@ init_db(**cfg["database"])
 
 log = make_log("sharing_service_queue")
 
-tns_retrieval_microservice_url = f"http://127.0.0.1:{cfg['ports.tns_retrieval_queue']}"
+tns_retrieval_microservice_url = os.environ.get(
+    "TNS_RETRIEVAL_URL",
+    f"http://127.0.0.1:{cfg['ports.tns_retrieval_queue']}"
+)
 
 
 class SharingServicesWarning(Warning):

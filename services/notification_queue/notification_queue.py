@@ -1,6 +1,7 @@
 import asyncio
 import json
 import operator  # noqa: F401
+import os
 import time
 from threading import Thread
 
@@ -174,7 +175,10 @@ def send_slack_notification(target):
         return
     integration_url = target["user"]["preferences"]["slack_integration"].get("url")
 
-    slack_microservice_url = f"http://127.0.0.1:{cfg['slack.microservice_port']}"
+    slack_microservice_url = os.environ.get(
+        "SLACK_MICROSERVICE_URL",
+        f"http://127.0.0.1:{cfg['slack.microservice_port']}"
+    )
 
     app_url = get_app_base_url()
 

@@ -343,6 +343,7 @@ class PhotometricSeries(conesearch_alchemy.Point, Base):
         # additional verification is done in the handler!
 
         # these can be lazy loaded from data
+        self._data = None
         self._mjds = None
         self._fluxes = None
         self._fluxerr = None
@@ -372,6 +373,7 @@ class PhotometricSeries(conesearch_alchemy.Point, Base):
         is loaded from the database.
         ref: https://docs.sqlalchemy.org/en/14/orm/constructors.html
         """
+        self._data = None
         self._mjds = None
         self._fluxes = None
         self._fluxerr = None

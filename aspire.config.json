@@ -1,0 +1,23 @@
+{
+  "appHost": {
+    "path": "aspire/apphost.ts",
+    "language": "typescript/nodejs"
+  },
+  "sdk": {
+    "version": "13.3.5"
+  },
+  "profiles": {
+    "https": {
+      "applicationUrl": "https://localhost:17154;http://localhost:15118",
+      "environmentVariables": {
+        "ASPIRE_DASHBOARD_OTLP_ENDPOINT_URL": "https://localhost:21009",
+        "ASPIRE_RESOURCE_SERVICE_ENDPOINT_URL": "https://localhost:22204"
+      }
+    }
+  },
+  "packages": {
+    "Aspire.Hosting.JavaScript": "13.3.5",
+    "Aspire.Hosting.Yarp": "13.3.5",
+    "Aspire.Hosting.PostgreSQL": "13.3.5"
+  }
+}

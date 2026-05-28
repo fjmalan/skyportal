@@ -1,3 +1,4 @@
+import os
 import time
 from datetime import datetime, timedelta
 
@@ -189,7 +190,8 @@ def check_watch_list(time_info):
                         "target_id": listing_id,
                     }
 
-                    notifications_microservice_url = (
+                    notifications_microservice_url = os.environ.get(
+                        "NOTIFICATION_QUEUE_URL",
                         f"http://127.0.0.1:{cfg['ports.notification_queue']}"
                     )
 

@@ -132,13 +132,17 @@ MainContentInternal.propTypes = {
 
 const container = document.getElementById("content");
 const root = createRoot(container);
+const configuredPublicUrl = "{{ server.public_url | default('', true) }}";
+const realtimeRoot = configuredPublicUrl
+  ? `${new URL(configuredPublicUrl).host}/`
+  : `${window.location.host}/`;
 
 root.render(
   <Provider store={store}>
     <ErrorBoundary>
       <Theme {% if testing %} disableTransitions {% endif %}>
         <BrowserRouter basename="/">
-          <MainContentInternal root={`${window.location.host}/`} />
+          <MainContentInternal root={realtimeRoot} />
         </BrowserRouter>
       </Theme>
     </ErrorBoundary>

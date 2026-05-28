@@ -28,6 +28,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--host",
+        default=os.environ.get("SKYPORTAL_HOST"),
         help=textwrap.dedent(
             """Fully specified URI of the running SkyPortal instance.
                              E.g., https://myserver.com:9000.

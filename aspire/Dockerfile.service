@@ -1,0 +1,48 @@
+FROM debian:bookworm-slim
+
+ARG DEBIAN_FRONTEND=noninteractive
+
+ENV LC_ALL=C.UTF-8
+ENV LANG=C.UTF-8
+ENV NODE_MAJOR=20
+ENV NPM_CONFIG_LEGACY_PEER_DEPS=true
+ENV PATH="/root/.cargo/bin:${PATH}"
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    curl build-essential ca-certificates gnupg \
+    python3 python3-venv python3-dev libpq-dev \
+    git postgresql-client procps \
+    libgdal-dev \
+    libcurl4-gnutls-dev libgnutls28-dev libkrb5-dev && \
+    mkdir -p /etc/apt/keyrings && \
+    curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg && \
+    echo "deb [signed-by=/etc/apt/keyrings/nodesource.gpg] https://deb.nodesource.com/node_$NODE_MAJOR.x nodistro main" | tee /etc/apt/sources.list.d/nodesource.list && \
+    curl https://sh.rustup.rs -sSf | sh -s -- -y && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends cargo nodejs nginx && \
+    npm install -g npm@latest && \
+    apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
+
+WORKDIR /skyportal
+
+COPY pyproject.toml uv.lock ./
+COPY baselayer/pyproject.toml baselayer/pyproject.toml
+
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv
+RUN uv venv /opt/venv && uv sync --inexact
+
+COPY . .
+
+RUN /bin/uv pip install --python /opt/venv/bin/python \
+    opentelemetry-distro opentelemetry-exporter-otlp \
+    opentelemetry-instrumentation-tornado opentelemetry-instrumentation-sqlalchemy \
+    opentelemetry-instrumentation-requests
+
+COPY aspire/entrypoint.sh /entrypoint.sh
+
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["--help"]

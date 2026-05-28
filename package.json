@@ -3,7 +3,14 @@
   "license": "BSD-3-Clause",
   "scripts": {
     "build": "make bundle",
-    "test": "eslint -c esling.config.js && make test"
+    "test": "eslint -c esling.config.js && make test",
+    "aspire:lint": "eslint -c aspire/eslint.config.mjs aspire/apphost.ts",
+    "aspire:start": "aspire run",
+    "aspire:build": "tsc -p tsconfig.apphost.json",
+    "aspire:dev": "tsc --watch -p tsconfig.apphost.json",
+    "lint": "npm run aspire:lint",
+    "start": "npm run aspire:start",
+    "dev": "npm run aspire:dev"
   },
   "packageManager": "npm@10.8.1",
   "dependencies": {
@@ -104,7 +111,8 @@
     "vega": "6.2.0",
     "vega-embed": "7.0.2",
     "vega-lite": "6.2.0",
-    "versor": "0.2.0"
+    "versor": "0.2.0",
+    "vscode-jsonrpc": "^8.2.0"
   },
   "devDependencies": {
     "@babel/core": "7.28.6",
@@ -123,14 +131,18 @@
     "@types/eslint": "9.6.1",
     "@types/node": "24.0.10",
     "babel-loader": "8.2.2",
-    "eslint": "9.39.1",
+    "eslint": "^10.0.3",
     "eslint-config-airbnb": "18.2.1",
     "eslint-config-prettier": "10.1.8",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.4",
     "eslint-plugin-react-hooks": "7.0.1",
-    "json-loader": "0.5.7"
+    "json-loader": "0.5.7",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.1"
   },
   "overrides": {
     "yargs": "^17.7.2",
@@ -141,5 +153,8 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/skyportal/skyportal"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   }
 }

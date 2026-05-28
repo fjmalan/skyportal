@@ -1,3 +1,4 @@
+import os
 import subprocess
 import time
 
@@ -41,11 +42,12 @@ def migrated():
 
 def backends_down():
     down = set()
+    app_host = os.environ.get("APP_HOST", "localhost")
     for i in range(cfg["server.processes"]):
         port = cfg["ports.app_internal"] + i
         try:
             r = requests.get(
-                f"http://localhost:{port}/api/sysinfo", timeout=REQUEST_TIMEOUT_SECONDS
+                f"http://{app_host}:{port}/api/sysinfo", timeout=REQUEST_TIMEOUT_SECONDS
             )
         except:  # noqa: E722
             status_code = 0
@@ -83,9 +85,10 @@ if __name__ == "__main__":
     backends_seen = set()
     downtimes = {}
 
-    while not migrated():
-        log("Database not migrated; waiting")
-        time.sleep(30)
+    if not os.environ.get("SKIP_MIGRATION_CHECK"):
+        while not migrated():
+            log("Database not migrated; waiting")
+            time.sleep(30)
 
     while True:
         time.sleep(SECONDS_BETWEEN_CHECKS)
