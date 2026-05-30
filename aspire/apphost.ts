@@ -262,7 +262,7 @@ const analysisServices = [
 for (const svcName of analysisServices) {
     const svc = await addService(
         svcName.replace(/_/g, '-'),
-        `services/${svcName}/${svcName}.py`
+        `services/${svcName}/app.py`
     );
     await svc.waitFor(app);
 }
